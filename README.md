@@ -6,6 +6,7 @@ DBMS course project. Flask + SQLite (relational SQL), server-rendered HTML/CSS.
 pip install -r requirements.txt
 python app.py
 # open http://127.0.0.1:5000
+This website is also running LIVE on: https://shakti21.pythonanywhere.com/
 ```
 The database (`servicemate.db`) is created from `schema.sql` and filled with demo data on first run.
 To reset everything, stop the app and delete `servicemate.db`.
