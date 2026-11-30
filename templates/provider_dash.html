@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Provider Dashboard{% endblock %}
+{% block content %}<h2>Provider Dashboard</h2>
+{% if not prof.verified %}<div class="flash error">Your account is awaiting admin verification. You won't appear in search until approved.</div>{% endif %}
+<div class="stats" style="justify-content:flex-start"><div class="stat"><b>{{ prof.avg_rating }}</b>Rating ({{ prof.review_count }})</div><div class="stat"><b>{{ jobs }}</b>Completed jobs</div></div>
+<div class="panel table-wrap"><h3>Booking requests</h3><table><tr><th>Customer</th><th>Date</th><th>Address / Job</th><th>Status</th><th>Action</th></tr>
+{% for b in rows %}<tr><td><b>{{ b.customer_name }}</b><br><span class="muted">{{ b.customer_phone or '' }}</span></td><td>{{ b.service_date }}</td>
+<td>{{ b.address }}<br><span class="muted">{{ b.description }}</span></td><td><span class="badge {{ b.status }}">{{ b.status }}</span></td>
+<td class="row">{% if b.status=='pending' %}
+<form method="post" action="{{ url_for('booking_action', bid=b.booking_id, action='accept') }}"><button class="sm green">Accept</button></form>
+<form method="post" action="{{ url_for('booking_action', bid=b.booking_id, action='reject') }}"><button class="sm red">Reject</button></form>
+{% elif b.status=='accepted' %}<form method="post" action="{{ url_for('booking_action', bid=b.booking_id, action='complete') }}"><button class="sm">Mark completed</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No requests yet.</td></tr>{% endfor %}</table></div>
+<div class="panel"><h3>My profile</h3><form method="post">
+<label>Category</label><select name="category_id">{% for c in cats %}<option value="{{ c.category_id }}" {{ 'selected' if c.category_id==prof.category_id }}>{{ c.name }}</option>{% endfor %}</select>
+<label>City</label><input name="city" value="{{ prof.city }}" required><label>Hourly rate (৳)</label><input type="number" name="hourly_rate" value="{{ prof.hourly_rate }}" min="0" required>
+<label>Phone</label><input name="phone" value="{{ g.user.phone or '' }}"><label>Bio</label><textarea name="bio" rows="3">{{ prof.bio or '' }}</textarea>
+<p><button>Save profile</button></p></form></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}SQL Reports{% endblock %}
+{% block content %}<h2>SQL Reports <a class="btn sm outline" href="{{ url_for('admin_dash') }}">← Back</a></h2>
+<p class="muted">Each report shows the query being run against the database.</p>
+{% for title, sql, cols, rows in results %}<div class="panel table-wrap"><h3>{{ title }}</h3><pre>{{ sql }}</pre>
+<table><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr>{% for r in rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% else %}<tr><td class="muted">No rows</td></tr>{% endfor %}</table></div>{% endfor %}{% endblock %}

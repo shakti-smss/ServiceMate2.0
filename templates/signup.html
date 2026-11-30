@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Sign Up{% endblock %}
+{% block content %}<div class="panel form wide"><h2 class="title" style="margin-top:0">Create Your Account</h2>
+<form method="post" enctype="multipart/form-data">
+<label>Full Name</label><input name="name" required>
+<label>Email</label><input type="email" name="email" required>
+<label>Phone</label><input name="phone">
+<label>Password (min 6 chars)</label><input type="password" name="password" required minlength="6">
+<label>I am a</label><select name="role" id="role"><option value="customer">Customer</option><option value="provider">Service Provider</option></select>
+<div id="prov" style="display:none">
+<label>Service category</label><select name="category_id">{% for c in cats %}<option value="{{ c.category_id }}">{{ c.name }}</option>{% endfor %}</select>
+<label>City</label><input name="city"><label>Hourly rate (৳)</label><input type="number" name="hourly_rate" min="0" step="10">
+<label>Short bio</label><textarea name="bio" rows="3"></textarea>
+<label>Verification document (PDF)</label><input type="file" name="document" accept="application/pdf"></div>
+<p><button style="width:100%">Sign Up</button></p></form>
+<p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p></div>
+<script>const r=document.getElementById('role'),p=document.getElementById('prov');
+r.onchange=()=>{p.style.display=r.value==='provider'?'block':'none'};r.onchange();</script>{% endblock %}

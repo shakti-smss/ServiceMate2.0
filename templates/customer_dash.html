@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}My Bookings{% endblock %}
+{% block content %}<h2>My Bookings</h2><div class="panel table-wrap"><table>
+<tr><th>Provider</th><th>Date</th><th>Address</th><th>Status</th><th>Action</th></tr>
+{% for b in rows %}<tr><td><b>{{ b.provider_name }}</b><br><span class="muted">{{ b.category }} · {{ b.provider_phone or '' }}</span></td>
+<td>{{ b.service_date }}</td><td>{{ b.address }}<br><span class="muted">{{ b.description }}</span></td>
+<td><span class="badge {{ b.status }}">{{ b.status }}</span></td>
+<td>{% if b.status in ('pending','accepted') %}<form class="inline" method="post" action="{{ url_for('cancel_booking', bid=b.booking_id) }}"><button class="sm red">Cancel</button></form>
+{% elif b.status=='completed' and b.rating is none %}<form method="post" action="{{ url_for('review', bid=b.booking_id) }}" class="row">
+<select name="rating" style="width:80px">{% for i in [5,4,3,2,1] %}<option>{{ i }}</option>{% endfor %}</select><input name="comment" placeholder="Comment" style="width:140px"><button class="sm">Review</button></form>
+{% elif b.rating %}<span class="stars">{{ '★'*b.rating }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No bookings yet. <a href="{{ url_for('providers') }}">Find a provider</a>.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Error{% endblock %}
+{% block content %}<div class="panel" style="text-align:center"><h2>{{ code }}</h2><p>{{ msg }}</p><a class="btn" href="{{ url_for('index') }}">Go home</a></div>{% endblock %}

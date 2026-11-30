@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}
+{% block content %}<h2>Admin Dashboard <a class="btn sm outline" href="{{ url_for('admin_reports') }}">SQL Reports</a></h2>
+<div class="stats" style="justify-content:flex-start">
+<div class="stat"><b>{{ stats.customers }}</b>Customers</div><div class="stat"><b>{{ stats.providers }}</b>Providers</div>
+<div class="stat"><b>{{ stats.unverified }}</b>Awaiting verification</div><div class="stat"><b>{{ stats.bookings }}</b>Bookings</div><div class="stat"><b>{{ stats.reviews }}</b>Reviews</div></div>
+<div class="panel table-wrap"><h3>Providers awaiting verification</h3><table><tr><th>Name</th><th>Category</th><th>City</th><th>Document</th><th>Action</th></tr>
+{% for p in pending %}<tr><td>{{ p.name }}<br><span class="muted">{{ p.email }}</span></td><td>{{ p.category }}</td><td>{{ p.city }}</td>
+<td>{% if p.document_path %}<a href="{{ url_for('admin_document', fname=p.document_path) }}" target="_blank">View PDF</a>{% else %}<span class="muted">none</span>{% endif %}</td>
+<td class="row"><form method="post" action="{{ url_for('admin_provider', pid=p.provider_id, action='verify') }}"><button class="sm green">Verify</button></form>
+<form method="post" action="{{ url_for('admin_provider', pid=p.provider_id, action='reject') }}"><button class="sm red">Reject</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nobody is waiting.</td></tr>{% endfor %}</table></div>
+<div class="panel table-wrap"><h3>All users</h3><table><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.user_id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{{ u.created_at[:10] }}</td>
+<td>{% if u.role!='admin' %}<form method="post" action="{{ url_for('admin_delete_user', uid=u.user_id) }}" onsubmit="return confirm('Delete this user and all their data?')"><button class="sm red">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}

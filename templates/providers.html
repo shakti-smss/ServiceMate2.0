@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Find Providers{% endblock %}
+{% block content %}<h2 class="title">Find a Provider</h2>
+<form class="filters" method="get">
+  <select name="category"><option value="">All categories</option>{% for c in cats %}<option value="{{ c.category_id }}" {{ 'selected' if cat==c.category_id }}>{{ c.name }}</option>{% endfor %}</select>
+  <input name="city" value="{{ city }}" placeholder="City">
+  <select name="sort"><option value="rating" {{ 'selected' if sort=='rating' }}>Top rated</option><option value="price" {{ 'selected' if sort=='price' }}>Lowest price</option><option value="reviews" {{ 'selected' if sort=='reviews' }}>Most reviewed</option></select>
+  <button>Filter</button></form>
+<div class="grid">{% for p in rows %}
+  <div class="card"><h3>{{ p.name }}</h3><div class="muted">{{ p.category }} · {{ p.city }}</div>
+  <div class="stars">{{ '★' * (p.avg_rating|round|int) }}{{ '☆' * (5 - (p.avg_rating|round|int)) }}</div>
+  <div class="muted">{{ p.avg_rating }} ({{ p.review_count }} reviews)</div>
+  <p><b>৳{{ '%.0f'|format(p.hourly_rate) }}</b>/hr</p>
+  <a class="btn sm" href="{{ url_for('provider', pid=p.provider_id) }}">View profile</a></div>
+{% else %}<p class="muted">No providers found.</p>{% endfor %}</div>{% endblock %}

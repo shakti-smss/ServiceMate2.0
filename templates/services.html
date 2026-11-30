@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Services{% endblock %}
+{% block content %}<h2 class="title">Our Services</h2>
+<form class="filters" method="get"><input name="q" value="{{ term }}" placeholder="Search for a service..."><button>Search</button></form>
+<div class="grid">{% for c in cats %}
+  <a class="card" href="{{ url_for('providers', category=c.category_id) }}"><img src="{{ url_for('static', filename='images/'+c.image) }}" alt="{{ c.name }}"><h3>{{ c.name }}</h3><span class="muted">{{ c.n }} verified provider{{ '' if c.n==1 else 's' }}</span></a>
+{% else %}<p class="muted">No services match "{{ term }}".</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block hero %}<section class="hero"><h1>Welcome to ServiceMate</h1><p>Connecting you with trusted local service providers.</p>
+<a class="btn green" href="{{ url_for('providers') }}">Find Services</a>
+<a class="btn grey" href="{{ url_for('signup') }}">Join as a Provider</a></section>{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="stat"><b>{{ stats.providers }}</b>Verified providers</div>
+  <div class="stat"><b>{{ stats.jobs }}</b>Jobs completed</div>
+  <div class="stat"><b>{{ stats.cats }}</b>Service categories</div>
+</div>
+<h2 class="title">Popular Services</h2>
+<div class="grid">{% for c in cats %}
+  <a class="card" href="{{ url_for('providers', category=c.category_id) }}"><img src="{{ url_for('static', filename='images/'+c.image) }}" alt="{{ c.name }}"><h3>{{ c.name }}</h3></a>
+{% endfor %}</div>
+<p style="text-align:center;margin-top:1.5rem"><a class="btn" href="{{ url_for('services') }}">View all services</a></p>
+{% endblock %}

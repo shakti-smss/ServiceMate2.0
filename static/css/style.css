@@ -1,0 +1,46 @@
+:root{--blue:#007bff;--dark:#0056b3;--bg:#f4f6f9;--text:#2b3035;--muted:#6c757d;--ok:#198754;--bad:#dc3545;--warn:#fd7e14}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header.site{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:.8rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;position:sticky;top:0;z-index:10}
+header.site .logo{font-size:1.6rem;font-weight:800;color:var(--blue);text-decoration:none}
+header.site nav{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+header.site nav a{font-weight:500}header.site nav a.active{border-bottom:2px solid var(--dark)}
+.btn,button{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:.6rem 1.2rem;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover,button:hover{background:var(--dark);text-decoration:none}
+.btn.sm,button.sm{padding:.3rem .7rem;font-size:.85rem}
+.btn.green{background:var(--ok)}.btn.red{background:var(--bad)}.btn.grey{background:var(--muted)}.btn.outline{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem}
+footer.site{background:#343a40;color:#fff;text-align:center;padding:1.2rem}
+.flash{padding:.8rem 1rem;border-radius:8px;margin-bottom:1rem;font-weight:500}
+.flash.success{background:#d1e7dd;color:#0f5132}.flash.error{background:#f8d7da;color:#842029}
+.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(../images/hero-bg.jpg) center/cover;color:#fff;text-align:center;padding:6rem 1rem}
+.hero h1{font-size:2.8rem;margin:0 0 .5rem}.hero p{font-size:1.2rem;margin-bottom:1.5rem}.hero .btn{margin:.3rem}
+.stats{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
+.stat{background:#fff;border-radius:12px;padding:1rem 2rem;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.08);min-width:150px}
+.stat b{display:block;font-size:1.8rem;color:var(--blue)}
+h2.title{text-align:center;margin:1.5rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:1rem;transition:transform .2s}
+a.card{color:inherit;text-decoration:none}a.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:.6rem}
+.card h3{margin:.2rem 0;color:var(--blue)}
+.panel{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:1.5rem;margin-bottom:1.5rem}
+.panel h3{margin-top:0}
+.form{max-width:460px;margin:2rem auto}.form.wide{max-width:620px}
+label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+input,select,textarea{width:100%;padding:.7rem;border:1px solid #ced4da;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(0,123,255,.4);border-color:var(--blue)}
+.filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem}.filters>*{flex:1;min-width:140px}.filters button{flex:0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.6rem .5rem;text-align:left;border-bottom:1px solid #e9ecef;vertical-align:top}
+th{background:#f8f9fa;font-size:.85rem;text-transform:uppercase;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.badge{padding:.2rem .6rem;border-radius:20px;font-size:.8rem;font-weight:700;color:#fff;background:var(--muted)}
+.badge.pending{background:var(--warn)}.badge.accepted{background:var(--blue)}.badge.completed{background:var(--ok)}.badge.rejected,.badge.cancelled{background:var(--bad)}
+.stars{color:#f5b301;letter-spacing:1px}.muted{color:var(--muted)}
+.row{display:flex;gap:.4rem;flex-wrap:wrap}
+form.inline{display:inline}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+pre{background:#212529;color:#9fe;padding:.8rem;border-radius:8px;overflow-x:auto;font-size:.82rem;white-space:pre-wrap}
+@media(max-width:700px){.cols{grid-template-columns:1fr}.hero h1{font-size:2rem}header.site{padding:.8rem 1rem}}

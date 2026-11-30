@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Book {{ p.name }}{% endblock %}
+{% block content %}<div class="panel form wide"><h2 class="title" style="margin-top:0">Book {{ p.name }}</h2>
+<p class="muted">{{ p.category }} · {{ p.city }} · ৳{{ '%.0f'|format(p.hourly_rate) }}/hr</p>
+<form method="post"><label>Date</label><input type="date" name="service_date" min="{{ today }}" required>
+<label>Address</label><input name="address" required><label>What do you need done?</label><textarea name="description" rows="3"></textarea>
+<p><button style="width:100%">Send booking request</button></p></form></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ p.name }}{% endblock %}
+{% block content %}<div class="panel"><h2 style="margin-top:0">{{ p.name }} <span class="badge completed">Verified</span></h2>
+<p class="muted">{{ p.category }} · {{ p.city }}{% if p.phone %} · {{ p.phone }}{% endif %}</p>
+<p>{{ p.bio or 'No bio yet.' }}</p>
+<p class="stars">{{ '★' * (p.avg_rating|round|int) }}{{ '☆' * (5 - (p.avg_rating|round|int)) }} <span class="muted">{{ p.avg_rating }} ({{ p.review_count }} reviews)</span></p>
+<p><b>৳{{ '%.0f'|format(p.hourly_rate) }}</b> per hour</p>
+{% if not g.user %}<a class="btn" href="{{ url_for('login', next=request.path) }}">Log in to book</a>
+{% elif g.user.role=='customer' %}<a class="btn green" href="{{ url_for('book', pid=p.provider_id) }}">Book this provider</a>{% endif %}</div>
+<div class="panel"><h3>Reviews</h3>{% for r in reviews %}<p><span class="stars">{{ '★'*r.rating }}</span> <b>{{ r.customer }}</b> <span class="muted">{{ r.created_at[:10] }}</span><br>{{ r.comment }}</p>{% else %}<p class="muted">No reviews yet.</p>{% endfor %}</div>{% endblock %}
